@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+.venv/
+venv/
+
+# IDE and OS files
+.vscode/*
+.idea/
+.vs/
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+!.env.example
+!**/.env.example
+
+**/res/sensors/messages
+
+# Certificates and private keys
+*.crt
+*.key
+*.csr
+*.srl

@@ -1,0 +1,6 @@
+PyYAML
+paho-mqtt
+python-dotenv
+adafruit-blinka
+adafruit-circuitpython-dht
+pydantic

@@ -1,0 +1,6 @@
+sensor:
+  topic:
+    sensor_id: ""
+    category: "climate"
+  hardware:
+    pin: "board.D4"

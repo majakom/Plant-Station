@@ -1,6 +1,7 @@
 sensor:
   topic:
-    sensor_id: ""
+    sensor_id: "24cfa7a2-61ae-490b-967a-b12c35f18b4a"
     category: "climate"
   hardware:
-    pin: "board.D4"
+    address: 0x38
+    I2C_bus: 1

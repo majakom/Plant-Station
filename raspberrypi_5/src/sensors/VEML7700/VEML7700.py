@@ -1,4 +1,4 @@
-from sensors.VEML7700.VEML7700.VEML7700_config_loader import VEML7700ConfigLoader
+from sensors.VEML7700.VEML7700_config_loader import VEML7700ConfigLoader
 from sensors.VEML7700.VEML7700_data.VEML7700_data import VEML7700Record
 from sensors.sensor_base.sensor_base import SensorBase
 
@@ -15,10 +15,10 @@ class VEML7700(SensorBase):
         """
         Setup the VEML7700 sensor
         """
-        raise NotImplementedError
+        pass
 
-    def _read_light(self):
-        raise NotImplementedError
+    def _read_illuminance(self):
+        pass
 
     def publish(self):
         """
@@ -27,16 +27,14 @@ class VEML7700(SensorBase):
         try:
             newVEML7700Record = VEML7700Record(
                  measurement_id=self.next_id(),
-                 humidity=self._read_humidity(),
+                 illuminance=self._read_illuminance()
             )
             self.client_mqtt.publish(topic=self.config.topic, message=newVEML7700Record.get_full_message())
         except Exception as e:
             self.logger.error(f"Failed sending record message for VEML7700: {e}")
 
     def run(self):
-        while True:
-            self.publish()
-            time.sleep(10)
+        pass
 
     def stop(self):
         pass

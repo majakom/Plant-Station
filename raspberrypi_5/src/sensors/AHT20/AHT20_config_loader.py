@@ -19,6 +19,11 @@ class AHT20ConfigLoader(SensorConfigLoaderBase):
         Load config for path "res/sensors/*.yaml"
         """
         try:
-            self.pin = AHT20HardwareData(pin=self.config_hardware["pin"]).pin
+            config = AHT20HardwareData(
+                address=self.config_hardware["address"],
+                I2C_bus=self.config_hardware["I2C_bus"]
+            )
+            self.address = config.address
+            self.I2C_bus = config.I2C_bus
         except Exception as e:
             self.logger.error(f"Failed loading config file for AHT20: {self.config_pathname} - {e}")

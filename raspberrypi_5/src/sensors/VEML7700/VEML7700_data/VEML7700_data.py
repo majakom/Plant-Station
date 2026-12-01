@@ -16,12 +16,12 @@ class VEML7700HardwareData(BaseModel):
         return value
 
 class VEML7700Record(SensorTelemetryBase):
-    light: float = 0.0
+    illuminance: float = 0.0
 
     def get_full_message(self) -> str:
         message = {
             "sourceMessageId": self.measurement_id,
-            "light": self.light,
+            "illuminance": self.illuminance,
             "measuredAtUtc": self.timestamp.isoformat(),
         }
         return json.dumps(message)

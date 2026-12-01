@@ -1,4 +1,4 @@
-from sensors.SEN0193.SEN0193.SEN0193_config_loader import SEN0193ConfigLoader
+from sensors.SEN0193.SEN0193_config_loader import SEN0193ConfigLoader
 from sensors.SEN0193.SEN0193_data.SEN0193_data import SEN0193Record
 from sensors.sensor_base.sensor_base import SensorBase
 
@@ -15,10 +15,10 @@ class SEN0193(SensorBase):
         """
         Setup the SEN0193 sensor
         """
-        raise NotImplementedError
+        pass
 
     def _read_humidity(self):
-        raise NotImplementedError
+        pass
 
     def publish(self):
         """
@@ -34,9 +34,6 @@ class SEN0193(SensorBase):
             self.logger.error(f"Failed sending record message for SEN0193: {e}")
 
     def run(self):
-        while True:
-            self.publish()
-            time.sleep(10)
-
+        pass
     def stop(self):
         pass

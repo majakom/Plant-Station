@@ -1,4 +1,4 @@
-from sensors.DS18B20.DS18B20.DS18B20_config_loader import DS18B20ConfigLoader
+from sensors.DS18B20.DS18B20_config_loader import DS18B20ConfigLoader
 from sensors.DS18B20.DS18B20_data.DS18B20_data import DS18B20Record
 from sensors.sensor_base.sensor_base import SensorBase
 
@@ -15,10 +15,10 @@ class DS18B20(SensorBase):
         """
         Setup the DS18B20 sensor
         """
-        raise NotImplementedError
+        pass
 
     def _get_temperature(self) -> float:
-        raise NotImplementedError
+        pass
 
     def publish(self):
         """
@@ -34,9 +34,7 @@ class DS18B20(SensorBase):
             self.logger.error(f"Failed sending record message for DS18B20: {e}")
 
     def run(self):
-        while True:
-            self.publish()
-            time.sleep(10)
+        pass
 
     def stop(self):
         pass

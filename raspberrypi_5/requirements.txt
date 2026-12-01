@@ -4,3 +4,5 @@ python-dotenv
 adafruit-blinka
 adafruit-circuitpython-dht
 pydantic
+adafruit-circuitpython-ahtx0
+smbus2

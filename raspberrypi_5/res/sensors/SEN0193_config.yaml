@@ -1,6 +1,8 @@
+#ANALOGOWY
+
 sensor:
   topic:
     sensor_id: ""
-    category: "climate"
+    category: "soil"
   hardware:
     pin: "board.D4"

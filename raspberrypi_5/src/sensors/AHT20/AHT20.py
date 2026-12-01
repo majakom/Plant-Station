@@ -1,11 +1,12 @@
-from sensors.AHT20.AHT20.AHT20_config_loader import AHT20ConfigLoader
+from sensors.AHT20.AHT20_config_loader import AHT20ConfigLoader
 from sensors.AHT20.AHT20_data.AHT20_data import AHT20Record
 from sensors.sensor_base.sensor_base import SensorBase
 
 import time
-import adafruit_dht
 import board
+import adafruit_ahtx0
 from pathlib import Path
+from typing import Optional
 
 class AHT20(SensorBase):
     def __init__(self, config_pathname: Path):
@@ -15,13 +16,26 @@ class AHT20(SensorBase):
         """
         Setup the AHT20 sensor
         """
-        raise NotImplementedError
+        i2c = board.I2C()
+        self.sensor = adafruit_ahtx0.AHTx0(i2c)
 
-    def _read_temperature(self) -> float:
-        raise NotImplementedError
+    def _get_humidity(self) -> Optional[float]:
+        """
+        Get humidity from the AHT20 sensor
+        """
+        try:
+            return self.sensor.relative_humidity
+        except Exception as e:
+            self.logger.error(f"Failed reading AHT20: {e}")
 
-    def _read_humidity(self) -> float:
-        raise NotImplementedError
+    def _get_temperature(self) -> Optional[float]:
+        """
+        Get temperature from the AHT20 sensor
+        """
+        try:
+            return self.sensor.temperature
+        except Exception as e:
+            self.logger.error(f"Failed getting temperature AHT20: {e}")
 
     def publish(self):
         """
@@ -30,8 +44,8 @@ class AHT20(SensorBase):
         try:
             newAHT20Record = AHT20Record(
                  measurement_id=self.next_id(),
-                 temperature=self._read_temperature(),
-                 humidity=self._read_humidity(),
+                 temperature=self._get_temperature(),
+                 humidity=self._get_humidity(),
             )
             self.client_mqtt.publish(topic=self.config.topic, message=newAHT20Record.get_full_message())
         except Exception as e:
@@ -40,7 +54,7 @@ class AHT20(SensorBase):
     def run(self):
         while True:
             self.publish()
-            time.sleep(10)
+            time.sleep(20)
 
     def stop(self):
-        pass
+        self.bus.close()
